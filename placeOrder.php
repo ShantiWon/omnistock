@@ -49,7 +49,6 @@ try {
         $stockStmt->execute([$item['qty'], $item['product_id']]);
     }
 
-    // Only clear cart rows that were actually ordered
     if (is_array($cart_ids) && count($cart_ids) > 0) {
         $cart_ids = array_values(array_filter($cart_ids, 'is_numeric'));
         if (count($cart_ids) > 0) {
